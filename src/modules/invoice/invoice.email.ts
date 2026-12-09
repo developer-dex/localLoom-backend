@@ -25,7 +25,7 @@ const formatDate = (value: string | null): string => {
 /** Builds the invoice email. Every user-entered value is HTML-escaped. */
 export function buildInvoiceEmail(invoice: Invoice, profile: TradieProfile) {
   const number = formatInvoiceNumber(invoice.sequenceNumber);
-  const business = profile.businessName ?? profile.user?.name ?? 'Your tradie';
+  const business = profile.businessName ?? profile.user?.name ?? 'Your service provider';
   const clientName = clientDisplayName(invoice) || 'there';
   const total = formatMoney(invoice.total, invoice.currency);
   const lineItems = [...(invoice.lineItems ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);

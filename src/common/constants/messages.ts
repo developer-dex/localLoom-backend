@@ -38,11 +38,11 @@ export const USER_MESSAGES = {
 } as const;
 
 export const TRADIE_MESSAGES = {
-  PROFILE_CREATED: 'Tradie profile created successfully',
-  PROFILE_UPDATED: 'Tradie profile updated successfully',
-  PROFILE_FETCHED: 'Tradie profile fetched successfully',
-  PROFILE_NOT_FOUND: 'Tradie profile not found',
-  LIST_FETCHED: 'Tradies fetched successfully',
+  PROFILE_CREATED: 'Service provider profile created successfully',
+  PROFILE_UPDATED: 'Service provider profile updated successfully',
+  PROFILE_FETCHED: 'Service provider profile fetched successfully',
+  PROFILE_NOT_FOUND: 'Service provider profile not found',
+  LIST_FETCHED: 'Service providers fetched successfully',
   SERVICES_UPDATED: 'Services updated successfully',
   SUBURBS_UPDATED: 'Suburbs updated successfully',
   PHOTO_UPLOADED: 'Work photo uploaded successfully',
@@ -51,9 +51,9 @@ export const TRADIE_MESSAGES = {
   INSURANCE_UPLOADED: 'Insurance uploaded successfully',
   AVAILABILITY_UPDATED: 'Availability updated successfully',
   STATS_FETCHED: 'Stats fetched successfully',
-  APPROVED: 'Tradie profile approved',
-  REJECTED: 'Tradie profile rejected',
-  SUSPENDED: 'Tradie profile suspended',
+  APPROVED: 'Service provider profile approved',
+  REJECTED: 'Service provider profile rejected',
+  SUSPENDED: 'Service provider profile suspended',
   MAX_SERVICES: 'Maximum 6 services allowed',
   MAX_SUBURBS: 'Maximum 10 suburbs allowed',
   MAX_PHOTOS: 'Maximum 20 work photos allowed',
@@ -86,9 +86,9 @@ export const REVIEW_MESSAGES = {
   APPROVED: 'Review approved successfully',
   REJECTED: 'Review rejected successfully',
   NOT_FOUND: 'Review not found',
-  NOT_ELIGIBLE: 'You are not eligible to review this tradie yet',
-  ALREADY_REVIEWED: 'You have already reviewed this tradie',
-  ELIGIBLE: 'You are eligible to review this tradie',
+  NOT_ELIGIBLE: 'You are not eligible to review this service provider yet',
+  ALREADY_REVIEWED: 'You have already reviewed this service provider',
+  ELIGIBLE: 'You are eligible to review this service provider',
 } as const;
 
 export const FAVOURITE_MESSAGES = {
@@ -140,7 +140,7 @@ export const INVOICE_MESSAGES = {
   CLIENTS_FETCHED: 'Clients fetched successfully',
   DRAFT_GENERATED: 'Invoice draft generated successfully',
   NOT_FOUND: 'Invoice not found',
-  TRADIE_REQUIRED: 'Only approved tradies can create invoices',
+  TRADIE_REQUIRED: 'Only approved service providers can create invoices',
   NOT_EDITABLE: 'Paid or void invoices can no longer be edited',
   ONLY_DRAFT_DELETABLE: 'Only draft invoices can be deleted',
   NO_LINE_ITEMS: 'Add at least one line item before sending',

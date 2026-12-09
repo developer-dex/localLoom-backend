@@ -100,7 +100,7 @@ export class AuthController {
       return ApiResponse.success(
         res,
         { profile_exist: false, profile_status: 'not found' },
-        'Tradie profile not found',
+        'Service provider profile not found',
       );
     }
 
@@ -108,7 +108,7 @@ export class AuthController {
       return ApiResponse.success(
         res,
         { profile_exist: true, profile_status: result.profile_status },
-        'Tradie profile is not approved yet',
+        'Service provider profile is not approved yet',
       );
     }
 
@@ -119,7 +119,7 @@ export class AuthController {
         profile_status: result.profile_status,
         tokens: result.tokens,
       },
-      'Switched to tradie role',
+      'Switched to service provider role',
     );
   });
 }
