@@ -77,3 +77,19 @@ export interface CreateTradieProfileDto {
   categoryIds: string[];
   regionIds: string[];
 }
+
+/** `GET /tradies/profile/stats`. Totals are all-time; the 30-day pairs feed the dashboard trends. */
+export interface TradieStats {
+  visitCount: number;
+  visitsLast30Days: number;
+  visitsPrevious30Days: number;
+  /** Times a signed-in customer opened the contact details (phone, email). */
+  contactCount: number;
+  contactsLast30Days: number;
+  contactsPrevious30Days: number;
+  favouriteCount: number;
+  reviewCount: number;
+  averageRating: number;
+  /** Approved reviews per star value. */
+  ratingBreakdown: Record<'1' | '2' | '3' | '4' | '5', number>;
+}

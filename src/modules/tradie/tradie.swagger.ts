@@ -574,8 +574,26 @@
  *                   properties:
  *                     visitCount:
  *                       type: integer
+ *                     visitsLast30Days:
+ *                       type: integer
+ *                     visitsPrevious30Days:
+ *                       type: integer
+ *                     contactCount:
+ *                       type: integer
+ *                       description: Times a signed-in customer opened the contact details
+ *                     contactsLast30Days:
+ *                       type: integer
+ *                     contactsPrevious30Days:
+ *                       type: integer
+ *                     favouriteCount:
+ *                       type: integer
  *                     reviewCount:
  *                       type: integer
  *                     averageRating:
  *                       type: number
+ *                     ratingBreakdown:
+ *                       type: object
+ *                       description: Approved reviews per star value, keys "1" to "5"
+ *                       additionalProperties:
+ *                         type: integer
  */

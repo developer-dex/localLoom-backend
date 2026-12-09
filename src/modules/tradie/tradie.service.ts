@@ -1,6 +1,6 @@
 import { TradieRepository } from './tradie.repository';
-import { SetupTradieProfileDto, TradieFilterQuery } from './tradie.interface';
-import { TradieProfile, TradieWorkPhoto, Review, ProfileVisit, ContactLog, Category, Region } from '../../models';
+import { SetupTradieProfileDto, TradieFilterQuery, TradieStats } from './tradie.interface';
+import { TradieProfile, TradieWorkPhoto, Review, ProfileVisit, ContactLog, Favourite, Category, Region } from '../../models';
 import { NotFoundException, ConflictException, BadRequestException, ForbiddenException } from '../../common/exceptions';
 import { TRADIE_MESSAGES } from '../../common/constants';
 import { PaginatedResult } from '../../common/interfaces';
@@ -347,16 +347,60 @@ export class TradieService {
     if (!deleted) throw new NotFoundException('Work photo not found');
   }
 
-  async getStats(userId: string): Promise<{ visitCount: number; reviewCount: number; averageRating: number }> {
+  /**
+   * Dashboard numbers for the signed-in provider. Totals are all-time; the
+   * `...Last30Days` / `...Previous30Days` pairs drive the trend on each card.
+   */
+  async getStats(userId: string): Promise<TradieStats> {
     const profile = await this.repo.findByUserId(userId);
     if (!profile) throw new NotFoundException(TRADIE_MESSAGES.PROFILE_NOT_FOUND);
 
-    const visitCount = await ProfileVisit.count({ where: { tradieProfileId: profile.id } });
-    const reviews = await Review.findAll({ where: { tradieProfileId: profile.id, status: 'approved' }, attributes: ['rating'] });
+    const tradieProfileId = profile.id;
+    const now = Date.now();
+    const day = 24 * 60 * 60 * 1000;
+    const last30 = new Date(now - 30 * day);
+    const prev30 = new Date(now - 60 * day);
+
+    const [
+      visitCount,
+      visitsLast30Days,
+      visitsPrevious30Days,
+      contactCount,
+      contactsLast30Days,
+      contactsPrevious30Days,
+      favouriteCount,
+      reviews,
+    ] = await Promise.all([
+      ProfileVisit.count({ where: { tradieProfileId } }),
+      ProfileVisit.count({ where: { tradieProfileId, visitedAt: { [Op.gte]: last30 } } }),
+      ProfileVisit.count({ where: { tradieProfileId, visitedAt: { [Op.gte]: prev30, [Op.lt]: last30 } } }),
+      ContactLog.count({ where: { tradieProfileId } }),
+      ContactLog.count({ where: { tradieProfileId, contactedAt: { [Op.gte]: last30 } } }),
+      ContactLog.count({ where: { tradieProfileId, contactedAt: { [Op.gte]: prev30, [Op.lt]: last30 } } }),
+      Favourite.count({ where: { tradieProfileId } }),
+      Review.findAll({ where: { tradieProfileId, status: 'approved' }, attributes: ['rating'] }),
+    ]);
+
     const reviewCount = reviews.length;
     const averageRating = reviewCount > 0 ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount : 0;
+    const ratingBreakdown: Record<'1' | '2' | '3' | '4' | '5', number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    for (const r of reviews) {
+      const key = String(Math.min(5, Math.max(1, Math.round(r.rating)))) as keyof typeof ratingBreakdown;
+      ratingBreakdown[key] += 1;
+    }
 
-    return { visitCount, reviewCount, averageRating: Math.round(averageRating * 100) / 100 };
+    return {
+      visitCount,
+      visitsLast30Days,
+      visitsPrevious30Days,
+      contactCount,
+      contactsLast30Days,
+      contactsPrevious30Days,
+      favouriteCount,
+      reviewCount,
+      averageRating: Math.round(averageRating * 100) / 100,
+      ratingBreakdown,
+    };
   }
 
   async abnLookup(abn: string): Promise<AbnLookupResult> {
