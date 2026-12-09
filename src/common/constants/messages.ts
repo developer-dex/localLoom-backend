@@ -140,7 +140,7 @@ export const INVOICE_MESSAGES = {
   CLIENTS_FETCHED: 'Clients fetched successfully',
   DRAFT_GENERATED: 'Invoice draft generated successfully',
   NOT_FOUND: 'Invoice not found',
-  TRADIE_REQUIRED: 'Only approved service providers can create invoices',
+  TRADIE_REQUIRED: 'Only approved tradies can create invoices',
   NOT_EDITABLE: 'Paid or void invoices can no longer be edited',
   ONLY_DRAFT_DELETABLE: 'Only draft invoices can be deleted',
   NO_LINE_ITEMS: 'Add at least one line item before sending',
